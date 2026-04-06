@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Timeline UI</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: white;
+    margin: 0;
+    padding: 0;
+}
+
+/* Timeline container */
+.timeline {
+    position: relative;
+    max-width: 900px;
+    margin: 50px auto;
+}
+
+/* Vertical line */
+.timeline::after {
+    content: '';
+    position: absolute;
+    width: 4px;
+    background: #38bdf8;
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -2px;
+}
+
+/* Timeline item */
+.container {
+    padding: 20px 40px;
+    position: relative;
+    width: 50%;
+}
+
+/* Left side */
+.left {
+    left: 0;
+}
+
+/* Right side */
+.right {
+    left: 50%;
+}
+
+/* Circle */
+.container::before {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: white;
+    border: 4px solid #38bdf8;
+    top: 20px;
+    border-radius: 50%;
+    z-index: 1;
+}
+
+/* Position circles */
+.left::before {
+    right: -10px;
+}
+
+.right::before {
+    left: -10px;
+}
+
+/* Content box */
+.content {
+    background: #1e293b;
+    padding: 20px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+/* Hover effect */
+.content:hover {
+    transform: scale(1.05);
+    background: #334155;
+}
+
+/* Responsive */
+@media screen and (max-width: 768px) {
+    .timeline::after {
+        left: 20px;
+    }
+
+    .container {
+        width: 100%;
+        padding-left: 60px;
+        padding-right: 25px;
+    }
+
+    .right {
+        left: 0%;
+    }
+
+    .left::before, .right::before {
+        left: 15px;
+    }
+}
+</style>
+
+</head>
+
+<body>
+
+<h2 style="text-align:center;">My Timeline</h2>
+
+<div class="timeline">
+
+    <div class="container left">
+        <div class="content">
+            <h3>2022</h3>
+            <p>Started my BCA journey.</p>
+        </div>
+    </div>
+
+    <div class="container right">
+        <div class="content">
+            <h3>2023</h3>
+            <p>Learned HTML, CSS, and Python.</p>
+        </div>
+    </div>
+
+    <div class="container left">
+        <div class="content">
+            <h3>2024</h3>
+            <p>Built projects and improved coding skills.</p>
+        </div>
+    </div>
+
+    <div class="container right">
+        <div class="content">
+            <h3>2025</h3>
+            <p>Applied for internships and jobs.</p>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
